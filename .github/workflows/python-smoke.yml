@@ -1,0 +1,27 @@
+name: Python smoke check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - chat-aider-pilot
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Compile Python sources
+        run: |
+          python -m py_compile main.py
+          python -m py_compile get_LBD.py
+          python -m py_compile merge_AIS.py
+          python -m py_compile visualization.py
+          python -m py_compile acqtime_Unix2Time.py
